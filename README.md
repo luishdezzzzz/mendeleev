@@ -1,6 +1,7 @@
 # Mendeleev
 
 Tabla periódica digital y herramienta de consulta química para la terminal, escrita en **Rust**.
+
 Funciona **100 % sin conexión**: los datos de los 118 elementos van incrustados en el binario.
 
 - Tabla periódica **interactiva** (TUI) con navegación por teclado y búsqueda.
@@ -14,33 +15,33 @@ Funciona **100 % sin conexión**: los datos de los 118 elementos van incrustados
 ### Opción 1: script de instalación (recomendada)
 
 ```bash
-sudo pacman -S --needed git       
+sudo pacman -S --needed git
 git clone https://github.com/luishdezzzzz/mendeleev.git
 cd mendeleev
-./install.sh                        # instala en /usr/local/bin 
+./install.sh
 ```
+
+El script instala `rust` y `base-devel` con `pacman` si hacen falta, compila en modo release e instala el binario en `/usr/local/bin`.
 
 Variantes:
 
 ```bash
-PREFIX=/usr ./install.sh            # instala en /usr/bin
-./install.sh --user                 # instala en ~/.local/bin (sin sudo para copiar)
-./install.sh --uninstall            # desinstala
+PREFIX=/usr ./install.sh  # instala en /usr/bin
+./install.sh --user       # instala en ~/.local/bin
+./install.sh --uninstall  # desinstala
 ```
 
-El script instala `rust` y `base-devel` con `pacman` si hacen falta, compila en modo release e instala el binario.
-
-### Opción 2: manual
+### Opción 2: instalación manual
 
 ```bash
 sudo pacman -S --needed rust base-devel git
-git clone https://github.com/TU_USUARIO/mendeleev.git
+git clone https://github.com/luishdezzzzz/mendeleev.git
 cd mendeleev
 cargo build --release --locked
 sudo install -Dm755 target/release/mendeleev /usr/local/bin/mendeleev
 ```
 
-O con cargo (instala en `~/.cargo/bin`, que debe estar en tu `PATH`):
+O con Cargo (instala en `~/.cargo/bin`, que debe estar en tu `PATH`):
 
 ```bash
 cargo install --path . --locked
@@ -49,27 +50,32 @@ cargo install --path . --locked
 ### Opción 3: paquete de pacman (makepkg)
 
 ```bash
-cd packaging/arch
-makepkg -si          # compila, empaqueta e instala con pacman
+git clone https://github.com/luishdezzzzz/mendeleev.git
+cd mendeleev/packaging/arch
+makepkg -si
 ```
 
-Edita antes `url` y `maintainer` en `packaging/arch/PKGBUILD` con tu repositorio real.
+El PKGBUILD está configurado para este repositorio.
 
-### Con make
+### Instalación con Make
 
 ```bash
-make                       # compila
-sudo make install          # PREFIX=/usr/local por defecto
+make
+sudo make install
 sudo make uninstall
 ```
+
+`PREFIX=/usr/local` es el valor predeterminado.
 
 > Requiere Rust ≥ 1.82. Si usas `rustup`, ejecuta `rustup update stable`.
 
 ## Uso
 
 ```bash
-mendeleev                 # abre la tabla periódica interactiva
+mendeleev
 ```
+
+Abre la tabla periódica interactiva.
 
 ### Teclas de la TUI
 
@@ -109,7 +115,7 @@ Usa `NO_COLOR=1` para desactivar los colores. `mendeleev --help` y `mendeleev <c
 
 ## Estructura del proyecto
 
-```
+```text
 data/elementos.csv    Datos de los 118 elementos (editable)
 src/elements.rs       Modelo de datos, grupo/periodo/bloque, búsqueda tolerante
 src/config.rs         Configuraciones electrónicas (Madelung + excepciones)
@@ -123,7 +129,7 @@ packaging/arch/       PKGBUILD para Arch Linux
 ## Desarrollo
 
 ```bash
-cargo test                 # pruebas unitarias
+cargo test
 cargo clippy --all-targets -- -D warnings
 cargo fmt
 ```
