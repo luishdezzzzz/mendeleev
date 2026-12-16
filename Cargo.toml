@@ -1,0 +1,19 @@
+[package]
+name = "mendeleev"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Tabla periódica interactiva y herramienta de consulta química para la terminal"
+license = "MIT"
+readme = "README.md"
+keywords = ["chemistry", "periodic-table", "tui", "cli", "education"]
+categories = ["command-line-utilities", "science"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+ratatui = "0.29"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
