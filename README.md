@@ -15,7 +15,7 @@ Funciona **100 % sin conexión**: los datos de los 118 elementos van incrustados
 
 ```bash
 sudo pacman -S --needed git        # si aún no lo tienes
-git clone https://github.com/TU_USUARIO/mendeleev.git
+git clone https://github.com/luishdezzzzz/mendeleev.git
 cd mendeleev
 ./install.sh                        # instala en /usr/local/bin (pide sudo)
 ```
