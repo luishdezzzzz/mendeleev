@@ -1,13 +1,10 @@
-# Maintainer: Tu Nombre <tu@correo.com>
-# Plantilla para construir el paquete desde el repositorio git:
-#   cd packaging/arch && makepkg -si
-# Cambia _repo por la URL real de tu repositorio.
+
 pkgname=mendeleev
 pkgver=0.1.0
 pkgrel=1
 pkgdesc='Tabla periódica interactiva y herramienta de consulta química para la terminal'
 arch=('x86_64' 'aarch64')
-url='https://github.com/TU_USUARIO/mendeleev'
+url='https://github.com/luishdezzzzz/mendeleev'
 license=('MIT')
 depends=('gcc-libs')
 makedepends=('cargo' 'git')
